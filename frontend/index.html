@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Repair Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <h1>Repair Management System</h1>
+            </div>
+            <nav class="nav">
+                <button class="nav-btn active" data-tab="dashboard">Дашборд</button>
+                <button class="nav-btn" data-tab="orders">Заказы</button>
+                <button class="nav-btn" data-tab="clients">Клиенты</button>
+                <button class="nav-btn" data-tab="devices">Устройства</button>
+            </nav>
+        </header>
+
+        <!-- Dashboard Tab -->
+        <div id="dashboard" class="tab-content active">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Всего заказов</h3>
+                    <p id="total-orders">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>В работе</h3>
+                    <p id="in-progress">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Завершено</h3>
+                    <p id="completed">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Новые</h3>
+                    <p id="new-orders">0</p>
+                </div>
+            </div>
+
+            <div class="recent-orders">
+                <h2>Последние заказы</h2>
+                <div id="recent-orders-list"></div>
+            </div>
+        </div>
+
+        <!-- Orders Tab -->
+        <div id="orders" class="tab-content">
+            <div class="tab-header">
+                <h2>Управление заказами</h2>
+                <div class="header-buttons">
+                    <div class="export-buttons">
+                        <button class="btn-export" onclick="exportDocument('orders_list', null, 'xlsx')">📊 Excel</button>
+                        <button class="btn-export" onclick="exportDocument('orders_list', null, 'pdf')">📋 PDF</button>
+                        <button class="btn-export" onclick="exportDocument('certificate', null, 'pdf')">🏅 Сертификат</button>
+                    </div>
+                    <button class="btn-primary" onclick="showAddOrderModal()">+ Новый заказ</button>
+                </div>
+            </div>
+            
+            <!-- Панель сортировки и фильтрации -->
+            <div class="filters-panel">
+                <div class="filters-row">
+                    <div class="filter-group">
+                        <input type="text" id="search-orders" placeholder="Поиск по заказам..." onkeyup="searchOrders()">
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label>Статус:</label>
+                        <select id="status-filter" onchange="applyFilter('status', this.value)">
+                            <option value="">Все статусы</option>
+                            <option value="new">Новый</option>
+                            <option value="in_progress">В работе</option>
+                            <option value="completed">Завершён</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label>Приоритет:</label>
+                        <select id="priority-filter" onchange="applyFilter('priority', this.value)">
+                            <option value="">Все приоритеты</option>
+                            <option value="low">Низкий</option>
+                            <option value="medium">Средний</option>
+                            <option value="high">Высокий</option>
+                            <option value="urgent">Срочный</option>
+                        </select>
+                    </div>
+                    
+                    <button class="btn-secondary" onclick="clearFilters()">Сбросить фильтры</button>
+                </div>
+                
+                <div class="sorting-row">
+                    <span>Сортировка:</span>
+                    <button class="sort-btn" data-sort="created_at" onclick="applySort('created_at')">По дате создания</button>
+                    <button class="sort-btn" data-sort="updated_at" onclick="applySort('updated_at')">По дате обновления</button>
+                    <button class="sort-btn" data-sort="status" onclick="applySort('status')">По статусу</button>
+                    <button class="sort-btn" data-sort="priority" onclick="applySort('priority')">По приоритету</button>
+                    <button class="sort-btn" data-sort="estimated_cost" onclick="applySort('estimated_cost')">По стоимости</button>
+                </div>
+            </div>
+            
+            <div id="orders-list"></div>
+        </div>
+
+        <!-- Clients Tab -->
+        <div id="clients" class="tab-content">
+            <div class="tab-header">
+                <h2>Клиенты</h2>
+                <button class="btn-primary" onclick="showAddClientModal()">+ Новый клиент</button>
+            </div>
+            <div id="clients-list"></div>
+        </div>
+
+        <!-- Devices Tab -->
+        <div id="devices" class="tab-content">
+            <div class="tab-header">
+                <h2>Устройства</h2>
+                <button class="btn-primary" onclick="showAddDeviceModal()">+ Новое устройство</button>
+            </div>
+            <div id="devices-list"></div>
+        </div>
+    </div>
+
+    <!-- Модальные окна -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
